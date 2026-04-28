@@ -1,92 +1,1053 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="PkLa_ViOo6FAHpvh8SacceMb95o9tePRdrqLNBz9X1M" />
+<meta name="robots" content="index, follow">
 
-    <!-- 🔐 Google Site Verification -->
-    <meta name="google-site-verification" content="PkLa_ViOo6FAHpvh8SacceMb95o9tePRdrqLNBz9X1M" />
+<title>AWS Bedrock Calculator – Free Bedrock Pricing &amp; LLM Cost Estimator</title>
 
-    <!-- SEO Básico -->
-    <title>AWS Bedrock Tools – LLM Cost, Prompt & Token Pricing Calculators</title>
-    <meta name="description" content="Free AWS Bedrock tools to estimate LLM costs, calculate prompt pricing, and analyze token usage. Optimize your AI costs with accurate estimators.">
-    <meta name="keywords" content="aws bedrock cost calculator, llm cost estimator aws, prompt pricing calculator, token pricing aws bedrock, ai cost tools">
-    <meta name="author" content="AI Tools Suite">
+<meta name="description" content="Free AWS Bedrock calculator. Estimate monthly costs for Claude, Llama, Mistral, Titan, and Nova models. Calculate input/output token costs, compare models, and get LLM cost breakdowns. No login required.">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="AWS Bedrock Tools – Cost & Token Calculators">
-    <meta property="og:description" content="Estimate AWS Bedrock LLM costs, prompt pricing, and token usage instantly.">
-    <meta property="og:type" content="website">
+<meta name="keywords" content="aws bedrock calculator, aws bedrock pricing calculator, bedrock cost, aws llm cost, aws llm pricing, aws ai pricing, aws bedrock models pricing, bedrock pricing models, amazon bedrock cost estimator, bedrock token calculator, claude bedrock pricing, llama bedrock cost">
 
-    <!-- Estilos simples -->
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            background: #0f172a;
-            color: #e2e8f0;
-        }
-        h1 {
-            color: #38bdf8;
-        }
-        p {
-            max-width: 700px;
-            line-height: 1.6;
-        }
-        .tools {
-            margin-top: 30px;
-        }
-        .tool {
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #1e293b;
-            border-radius: 10px;
-            transition: 0.2s;
-        }
-        .tool:hover {
-            background: #334155;
-        }
-        a {
-            text-decoration: none;
-            color: #22c55e;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        small {
-            display: block;
-            margin-top: 5px;
-            color: #94a3b8;
-        }
-    </style>
+<link rel="canonical" href="https://franrivalbigprojects.github.io/aws-bedrock-tools/">
+
+<meta property="og:title" content="AWS Bedrock Calculator – Bedrock Pricing and LLM Cost Estimator">
+<meta property="og:description" content="Calculate AWS Bedrock monthly costs for Claude, Llama, Mistral, Titan, and Nova. Token-based pricing estimator. Free, no login.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #05060f;
+  --surface: #09091e;
+  --surface2: #0d0d28;
+  --border: #131330;
+  --border2: #1a1a42;
+  --bedrock: #7c3aed;
+  --bedrock-dim: rgba(124,58,237,0.12);
+  --bedrock-dim2: rgba(124,58,237,0.06);
+  --bedrock-glow: rgba(124,58,237,0.2);
+  --claude: #d97706;
+  --claude-dim: rgba(217,119,6,0.1);
+  --llama: #059669;
+  --llama-dim: rgba(5,150,105,0.1);
+  --nova: #0284c7;
+  --nova-dim: rgba(2,132,199,0.1);
+  --mistral: #e11d48;
+  --mistral-dim: rgba(225,29,72,0.1);
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.1);
+  --green-dim2: rgba(34,197,94,0.05);
+  --orange: #f97316;
+  --orange-dim: rgba(249,115,22,0.08);
+  --text: #c0c8e0;
+  --text-muted: #3a4070;
+  --text-dim: #10142e;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', sans-serif;
+  --r: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header {
+  border-bottom: 1px solid var(--border2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,6,15,0.96);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bedrock);
+  background: var(--bedrock-dim2);
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: 3px;
+  padding: 3px 9px;
+}
+
+.logo-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.logo-text strong { color: var(--bedrock); font-weight: 500; }
+
+.wrapper {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO */
+.hero {
+  padding: 48px 0 34px;
+  border-bottom: 1px solid var(--border2);
+  margin-bottom: 28px;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bedrock);
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+
+h1 {
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 em { font-style: normal; color: var(--bedrock); }
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.hero-sub strong { color: var(--text); }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.pill-bedrock { color: var(--bedrock); background: var(--bedrock-dim2); border-color: rgba(124,58,237,0.3); }
+.pill-dim     { color: var(--text-muted); border-color: var(--border2); }
+
+/* MODEL SELECTOR */
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.model-btn {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+
+.model-btn:hover { border-color: rgba(124,58,237,0.3); }
+
+.model-btn.active {
+  border-color: var(--bedrock);
+  background: var(--bedrock-dim2);
+}
+
+.mb-provider {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 3px;
+}
+
+.mb-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.model-btn.active .mb-name { color: var(--bedrock); }
+
+.mb-price {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* TOOL */
+.tool-shell {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.tool-topbar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topbar-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn-sm {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid;
+  transition: opacity 0.15s;
+}
+
+.btn-sm:hover { opacity: 0.75; }
+.btn-bedrock { background: var(--bedrock-dim2); color: var(--bedrock); border-color: rgba(124,58,237,0.3); }
+.btn-ghost   { background: transparent; color: var(--text-muted); border-color: var(--border2); }
+.btn-green   { background: var(--green-dim2); color: var(--green); border-color: rgba(34,197,94,0.25); }
+
+/* FORM */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border2);
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+.field-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  margin-top: -2px;
+}
+
+.br-input, .br-select {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 9px 11px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  width: 100%;
+  -webkit-appearance: none;
+  transition: border-color 0.2s;
+}
+
+.br-input:focus, .br-select:focus {
+  outline: none;
+  border-color: rgba(124,58,237,0.35);
+}
+
+.br-select option { background: #0d0d28; }
+
+.calc-bar {
+  padding: 14px 20px;
+  background: var(--surface2);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-calc {
+  padding: 10px 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bedrock);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: opacity 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 18px var(--bedrock-glow);
+}
+
+.btn-calc:hover { opacity: 0.87; box-shadow: 0 0 28px rgba(124,58,237,0.38); }
+
+/* RESULTS */
+#resultsWrap { display: none; }
+
+.results-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.res-card {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.res-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.rc-bedrock::before { background: var(--bedrock); }
+.rc-blue::before    { background: var(--nova); }
+.rc-green::before   { background: var(--green); }
+.rc-orange::before  { background: var(--orange); }
+
+.rc-label { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px; }
+.rc-val   { font-family: var(--mono); font-size: 22px; font-weight: 600; line-height: 1; margin-bottom: 3px; }
+.rc-sub   { font-family: var(--mono); font-size: 10px; color: var(--text-muted); }
+
+/* Breakdown */
+.breakdown {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.bt-head {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+  padding: 8px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.bt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border2);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.bt-row:last-child { border-bottom: none; }
+.bt-row:hover { background: rgba(124,58,237,0.02); }
+.bt-key   { color: var(--text-muted); }
+.bt-val   { color: var(--text); }
+.bt-total { color: var(--bedrock); font-size: 14px; font-weight: 600; }
+
+/* Model comparison */
+.cmp-table {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.cmp-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--border2);
+}
+
+.cmp-row:last-child { border-bottom: none; }
+.cmp-row.cmp-head   { background: var(--surface2); }
+.cmp-row.cmp-active { background: var(--bedrock-dim2); }
+
+.cmp-cell {
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+}
+
+.cmp-cell:last-child { border-right: none; }
+.cmp-head .cmp-cell { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.cmp-row.cmp-active .cmp-cell { color: var(--bedrock); }
+
+/* DIVIDER */
+hr.divider { border: none; border-top: 1px solid var(--border2); margin: 50px 0; }
+
+.content-section { margin-bottom: 50px; }
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.sec-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--bedrock);
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.sec-rule { flex: 1; height: 1px; background: var(--border2); }
+
+p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; }
+p strong { color: var(--text); }
+
+code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--surface2);
+  color: var(--bedrock);
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--border2);
+}
+
+.dense-block {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 22px;
+  margin-top: 14px;
+}
+
+.dense-block p { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border2); }
+.dense-block p:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.faq-list {
+  margin-top: 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.faq-item { border-bottom: 1px solid var(--border2); }
+.faq-item:last-child { border-bottom: none; }
+
+.faq-q {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: none;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  font-family: var(--sans);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s;
+}
+
+.faq-q:hover { background: var(--bedrock-dim2); }
+.faq-arrow { font-family: var(--mono); font-size: 11px; color: var(--text-dim); transition: transform 0.2s; flex-shrink: 0; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+.faq-a {
+  display: none;
+  padding: 0 18px 13px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  border-top: 1px solid var(--border2);
+  background: var(--bg);
+}
+
+.faq-item.open .faq-a { display: block; }
+.faq-a code { font-family: var(--mono); font-size: 11px; color: var(--bedrock); background: var(--bedrock-dim2); border-radius: 3px; padding: 1px 5px; }
+
+.other-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.otl {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.15s;
+}
+
+.otl:hover { border-color: rgba(124,58,237,0.3); }
+.otl-eye  { font-family: var(--mono); font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.otl-name { font-family: var(--mono); font-size: 12px; color: var(--bedrock); font-weight: 500; }
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 50px; }
+
+.tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 100px;
+  padding: 4px 12px;
+  cursor: default;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tag:hover { color: var(--bedrock); border-color: rgba(124,58,237,0.3); }
+
+footer { border-top: 1px solid var(--border2); padding: 20px 0; position: relative; z-index: 1; }
+
+.footer-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+footer p { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin: 0; }
+
+@media (max-width: 680px) {
+  .model-grid { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .results-cards { grid-template-columns: 1fr 1fr; }
+  .cmp-row { grid-template-columns: 120px repeat(4, 1fr); font-size: 10px; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AWS Bedrock Calculator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free AWS Bedrock pricing calculator. Estimate monthly LLM costs for Claude, Llama, Mistral, Titan, and Nova models on Amazon Bedrock. Input and output token cost breakdown, requests per month, model comparison table. No login required.",
+  "featureList": "Bedrock model pricing, Claude cost calculator, Llama bedrock cost, Nova pricing, Mistral bedrock, token cost estimation, model comparison, region pricing, monthly cost projection"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does AWS Bedrock cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AWS Bedrock pricing is token-based with no upfront costs. Prices vary by model: Claude 3.5 Sonnet costs $0.003/1K input tokens and $0.015/1K output tokens. Amazon Nova Pro costs $0.0008/1K input and $0.0032/1K output. Llama 3 70B costs $0.00099/1K for both input and output. Mistral Large costs $0.004/1K input and $0.012/1K output. There is no charge for idle time — you only pay per API call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the cheapest model on AWS Bedrock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The cheapest models on AWS Bedrock are Amazon Nova Micro ($0.000035/1K input, $0.00014/1K output) and Amazon Titan Text Lite ($0.0003/1K input, $0.0004/1K output). For open source models, Llama 3 8B is very affordable at $0.0003/1K tokens. Claude Haiku and Mistral 7B are mid-range options balancing cost and quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does AWS Bedrock token pricing work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AWS Bedrock charges separately for input tokens (your prompt) and output tokens (the model's response). Input tokens are typically 3-5x cheaper than output tokens. One token is approximately 4 characters or 0.75 words. A typical prompt of 500 words is about 667 tokens. A response of 500 words is about 667 output tokens. Monthly cost = (input_tokens_per_month / 1000) * input_price + (output_tokens_per_month / 1000) * output_price."
+      }
+    }
+  ]
+}
+</script>
+
 </head>
+
 <body>
 
-    <h1>AWS Bedrock Tools</h1>
+<header>
+  <div class="header-inner">
+    <span class="logo-pill">&#127760;</span>
+    <span class="logo-text"><strong>aws-bedrock</strong>-pricing-calculator</span>
+  </div>
+</header>
 
-    <p>
-        Optimize your AI costs with our AWS Bedrock tools. These calculators help developers,
-        startups, and engineers estimate LLM usage costs, token pricing, and prompt expenses
-        with high accuracy.
+<div class="wrapper">
+
+  <section class="hero">
+    <p class="hero-eyebrow">// Free AWS AI Cost Tool</p>
+    <h1><em>AWS Bedrock</em> Calculator<br>LLM Pricing &amp; Token Cost Estimator</h1>
+    <p class="hero-sub">
+      Estimate monthly <strong>Amazon Bedrock costs</strong> for Claude, Llama, Mistral, Titan, and Nova. Calculate input/output token costs and compare models. No login required.
     </p>
-
-    <div class="tools">
-
-        <div class="tool">
-            <a href="llm_cost_calculator_aws/">LLM Cost Calculator (AWS)</a>
-            <small>Estimate the cost of running large language models on AWS Bedrock.</small>
-        </div>
-
-        <div class="tool">
-            <a href="prompt_cost_calculator/">Prompt Cost Calculator</a>
-            <small>Calculate how much your prompts cost based on token usage.</small>
-        </div>
-
-        <div class="tool">
-            <a href="token_pricing_estimator/">Token Pricing Estimator</a>
-            <small>Analyze token pricing across different AWS Bedrock models.</small>
-        </div>
-
+    <div class="pill-row">
+      <span class="pill pill-bedrock">Claude · Llama · Mistral</span>
+      <span class="pill pill-bedrock">Nova · Titan</span>
+      <span class="pill pill-dim">Token Calculator</span>
+      <span class="pill pill-dim">Model Comparison</span>
+      <span class="pill pill-dim">Free · No login</span>
     </div>
+  </section>
+
+  <!-- MODEL SELECTOR -->
+
+  <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;position:relative;z-index:1;">Select Model</div>
+  <div class="model-grid" id="modelGrid"></div>
+
+  <!-- CALCULATOR -->
+
+  <div class="tool-shell">
+    <div class="tool-topbar">
+      <span class="topbar-label">// Bedrock Cost Calculator</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sm btn-green" onclick="loadSample()">Load Sample</button>
+        <button class="btn-sm btn-ghost" onclick="resetCalc()">Reset</button>
+      </div>
+    </div>
+
+
+<div class="form-grid">
+  <div class="field">
+    <label class="field-label">Avg Input Tokens / Request</label>
+    <p class="field-hint">Your prompt length</p>
+    <input class="br-input" type="number" id="inputTokens" placeholder="1000" min="1">
+  </div>
+  <div class="field">
+    <label class="field-label">Avg Output Tokens / Request</label>
+    <p class="field-hint">Model response length</p>
+    <input class="br-input" type="number" id="outputTokens" placeholder="500" min="1">
+  </div>
+  <div class="field">
+    <label class="field-label">Requests / Day</label>
+    <p class="field-hint">Average daily API calls</p>
+    <input class="br-input" type="number" id="requestsPerDay" placeholder="1000" min="1">
+  </div>
+  <div class="field">
+    <label class="field-label">Region</label>
+    <p class="field-hint">AWS pricing region</p>
+    <select class="br-select" id="regionSelect">
+      <option value="use1">US East (N. Virginia)</option>
+      <option value="usw2">US West (Oregon)</option>
+      <option value="euw1">EU West (Ireland)</option>
+      <option value="apse1">AP Southeast (Singapore)</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="field-label">Context Window Usage %</label>
+    <p class="field-hint">How much context you fill</p>
+    <input class="br-input" type="number" id="contextPct" placeholder="30" min="1" max="100">
+  </div>
+  <div class="field">
+    <label class="field-label">Working Days / Month</label>
+    <p class="field-hint">30 for always-on services</p>
+    <input class="br-input" type="number" id="daysPerMonth" placeholder="30" min="1" max="31">
+  </div>
+</div>
+
+<div class="calc-bar">
+  <button class="btn-calc" onclick="calcBedrock()">Calculate Bedrock Cost</button>
+  <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);">Select a model above first</span>
+</div>
+
+
+  </div>
+
+  <!-- RESULTS -->
+
+  <div id="resultsWrap">
+    <div class="results-cards" id="resultsCards"></div>
+    <div class="breakdown" id="breakdownTable"></div>
+    <div class="cmp-table" id="cmpTable"></div>
+  </div>
+
+  <hr class="divider">
+
+  <section class="content-section">
+    <div class="sec-head">
+      <span class="sec-label">Bedrock pricing model</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p><strong>Amazon Bedrock</strong> uses token-based pricing with no upfront costs or minimums. You pay per 1,000 tokens processed — separately for input (your prompt + context) and output (the model's response). Input tokens are typically 3-5x cheaper than output tokens.</p>
+    <div class="dense-block">
+      <p><strong>What is a token?</strong><br>
+      One token is approximately 4 characters or 0.75 words in English. A typical sentence of 10 words is about 13 tokens. A prompt of 1,000 words is approximately 1,333 tokens. Code is denser — 1,000 tokens of code may represent fewer lines than 1,000 tokens of prose. The Bedrock API returns token counts in its response metadata.</p>
+      <p><strong>On-Demand vs Provisioned Throughput</strong><br>
+      On-Demand pricing (used in this calculator) charges per token with no minimum. Provisioned Throughput lets you reserve model capacity for predictable workloads — you pay per model unit per hour regardless of actual usage. Provisioned Throughput is cost-effective when utilization exceeds ~50% of reserved capacity. For variable or bursty workloads, On-Demand is usually cheaper.</p>
+      <p><strong>How context window affects cost</strong><br>
+      Every API call sends the full conversation history as input tokens — not just the latest message. A 10-turn conversation with 200 tokens per turn sends 2,000 input tokens on the 11th call. Long context applications (RAG, multi-turn chatbots) accumulate significant input token costs. Summarize conversation history periodically to control costs. The Context Window Usage field above helps estimate this overhead.</p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="sec-head">
+      <span class="sec-label">FAQ — AWS Bedrock pricing</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How much does AWS Bedrock cost?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">AWS Bedrock is token-based with no upfront cost. Claude 3.5 Sonnet: $0.003/1K input, $0.015/1K output. Amazon Nova Pro: $0.0008/1K input, $0.0032/1K output. Llama 3 70B: $0.00099/1K input, $0.00099/1K output. Mistral Large: $0.004/1K input, $0.012/1K output. Nova Micro is the cheapest at ~$0.000035/1K input. Select any model above for a full monthly estimate.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the cheapest AWS LLM model on Bedrock?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Amazon Nova Micro is the cheapest at $0.000035/1K input and $0.00014/1K output — about 85x cheaper than Claude 3.5 Sonnet for input tokens. Amazon Titan Text Lite at $0.0003/1K and Llama 3 8B at $0.0003/1K are also very affordable. For quality-to-cost balance, Nova Lite and Claude Haiku are popular choices.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I reduce my AWS Bedrock cost?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Key strategies: (1) Use smaller models (Nova Micro, Llama 8B) for simple classification or extraction tasks. (2) Cache frequent responses — repeated identical prompts can use semantic caching to avoid repeat API calls. (3) Trim system prompts — every character in a system prompt is an input token on every call. (4) Summarize conversation history instead of sending full context. (5) Use Provisioned Throughput if you have consistent high-volume traffic above 50% utilization.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How does AWS Bedrock pricing compare to OpenAI?<span class="faq-arrow">&#9660;</span></button>
+        <div class="faq-a">Amazon Nova Pro ($0.0008/$0.0032 per 1K) is significantly cheaper than GPT-4o ($0.005/$0.015 per 1K). Claude 3.5 Sonnet on Bedrock ($0.003/$0.015) matches Anthropic's direct API pricing. Llama 3 70B on Bedrock ($0.00099/$0.00099) is much cheaper than GPT-4 class models. For budget workloads, Nova Micro and Llama 3 8B have no comparable price point in OpenAI's lineup.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="sec-head">
+      <span class="sec-label">More tools</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="other-tools">
+      <a href="llm_cost_calculator_aws/" class="otl">
+        <p class="otl-eye">llm //</p>
+        <span class="otl-name">LLM Cost Calculator</span>
+      </a>
+      <a href="prompt_cost_calculator/" class="otl">
+        <p class="otl-eye">prompt //</p>
+        <span class="otl-name">Prompt Cost Calculator</span>
+      </a>
+      <a href="token_pricing_estimator/" class="otl">
+        <p class="otl-eye">tokens //</p>
+        <span class="otl-name">Token Pricing Estimator</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="tag-cloud">
+    <span class="tag">aws bedrock calculator</span>
+    <span class="tag">aws bedrock pricing calculator</span>
+    <span class="tag">bedrock cost</span>
+    <span class="tag">aws llm cost</span>
+    <span class="tag">aws llm pricing</span>
+    <span class="tag">aws ai pricing</span>
+    <span class="tag">aws bedrock models pricing</span>
+    <span class="tag">bedrock token calculator</span>
+    <span class="tag">claude bedrock pricing</span>
+    <span class="tag">llama bedrock cost</span>
+    <span class="tag">nova bedrock pricing</span>
+    <span class="tag">amazon bedrock cost estimator</span>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <p>aws-bedrock-calculator &middot; llm pricing &middot; free &middot; no login</p>
+    <p>claude &middot; llama &middot; mistral &middot; nova &middot; titan &middot; github pages</p>
+  </div>
+</footer>
+
+<script>
+// ─── MODEL DATA ───
+var MODELS = [
+  { id: 'claude35sonnet', provider: 'Anthropic', name: 'Claude 3.5 Sonnet', color: 'var(--claude)',
+    prices: { use1: [0.003, 0.015], usw2: [0.003, 0.015], euw1: [0.003, 0.015], apse1: [0.003, 0.015] },
+    note: 'Best quality' },
+  { id: 'claude3haiku', provider: 'Anthropic', name: 'Claude 3 Haiku', color: 'var(--claude)',
+    prices: { use1: [0.00025, 0.00125], usw2: [0.00025, 0.00125], euw1: [0.00025, 0.00125], apse1: [0.00025, 0.00125] },
+    note: 'Fast & cheap' },
+  { id: 'novapro', provider: 'Amazon', name: 'Nova Pro', color: 'var(--nova)',
+    prices: { use1: [0.0008, 0.0032], usw2: [0.0008, 0.0032], euw1: [0.0009, 0.0036], apse1: [0.0009, 0.0036] },
+    note: 'AWS flagship' },
+  { id: 'novamicro', provider: 'Amazon', name: 'Nova Micro', color: 'var(--nova)',
+    prices: { use1: [0.000035, 0.00014], usw2: [0.000035, 0.00014], euw1: [0.000039, 0.000156], apse1: [0.000039, 0.000156] },
+    note: 'Cheapest' },
+  { id: 'llama370b', provider: 'Meta', name: 'Llama 3 70B', color: 'var(--llama)',
+    prices: { use1: [0.00099, 0.00099], usw2: [0.00099, 0.00099], euw1: [0.00099, 0.00099], apse1: [0.00099, 0.00099] },
+    note: 'Open source' },
+  { id: 'llama38b', provider: 'Meta', name: 'Llama 3 8B', color: 'var(--llama)',
+    prices: { use1: [0.0003, 0.0006], usw2: [0.0003, 0.0006], euw1: [0.0003, 0.0006], apse1: [0.0003, 0.0006] },
+    note: 'Budget' },
+  { id: 'mistrallarge', provider: 'Mistral', name: 'Mistral Large', color: 'var(--mistral)',
+    prices: { use1: [0.004, 0.012], usw2: [0.004, 0.012], euw1: [0.004, 0.012], apse1: [0.004, 0.012] },
+    note: 'European' },
+  { id: 'titantext', provider: 'Amazon', name: 'Titan Text Lite', color: 'var(--nova)',
+    prices: { use1: [0.0003, 0.0004], usw2: [0.0003, 0.0004], euw1: [0.0003, 0.0004], apse1: [0.0003, 0.0004] },
+    note: 'AWS native' }
+];
+
+var activeModel = 'claude35sonnet';
+
+function init() {
+  var grid = document.getElementById('modelGrid');
+  MODELS.forEach(function(m) {
+    var btn = document.createElement('div');
+    btn.className = 'model-btn' + (m.id === activeModel ? ' active' : '');
+    btn.id = 'model-' + m.id;
+    btn.onclick = function() { selectModel(m.id); };
+
+    var provider = document.createElement('div');
+    provider.className = 'mb-provider';
+    provider.style.color = m.color;
+    provider.textContent = m.provider;
+
+    var name = document.createElement('span');
+    name.className = 'mb-name';
+    name.textContent = m.name;
+
+    var price = document.createElement('div');
+    price.className = 'mb-price';
+    var p = m.prices.use1;
+    price.textContent = '$' + p[0] + ' in / $' + p[1] + ' out per 1K';
+
+    var note = document.createElement('div');
+    note.style.fontFamily = 'var(--mono)';
+    note.style.fontSize = '9px';
+    note.style.color = m.color;
+    note.style.opacity = '0.7';
+    note.style.marginTop = '2px';
+    note.textContent = m.note;
+
+    btn.appendChild(provider);
+    btn.appendChild(name);
+    btn.appendChild(price);
+    btn.appendChild(note);
+    grid.appendChild(btn);
+  });
+}
+
+function selectModel(id) {
+  activeModel = id;
+  document.querySelectorAll('.model-btn').forEach(function(b) { b.classList.remove('active'); });
+  var btn = document.getElementById('model-' + id);
+  if (btn) btn.classList.add('active');
+}
+
+function fmt(n) {
+  if (n >= 1000) return '$' + (n / 1000).toFixed(2) + 'K';
+  if (n >= 1) return '$' + n.toFixed(2);
+  return '$' + n.toFixed(4);
+}
+
+function calcBedrock() {
+  var inputTokens  = parseFloat(document.getElementById('inputTokens').value)  || 1000;
+  var outputTokens = parseFloat(document.getElementById('outputTokens').value) || 500;
+  var reqPerDay    = parseFloat(document.getElementById('requestsPerDay').value) || 1000;
+  var region       = document.getElementById('regionSelect').value;
+  var contextPct   = parseFloat(document.getElementById('contextPct').value) || 30;
+  var days         = parseFloat(document.getElementById('daysPerMonth').value) || 30;
+
+  var model = MODELS.find(function(m) { return m.id === activeModel; });
+  var prices = model.prices[region] || model.prices.use1;
+  var inPrice  = prices[0];
+  var outPrice = prices[1];
+
+  var reqPerMonth = reqPerDay * days;
+
+  // Context overhead — extra input tokens per request from conversation history
+  var contextOverhead = inputTokens * (contextPct / 100);
+  var effectiveInputPerReq = inputTokens + contextOverhead;
+
+  var totalInputTokens  = effectiveInputPerReq * reqPerMonth;
+  var totalOutputTokens = outputTokens * reqPerMonth;
+
+  var inputCost  = (totalInputTokens  / 1000) * inPrice;
+  var outputCost = (totalOutputTokens / 1000) * outPrice;
+  var totalMonthly = inputCost + outputCost;
+  var totalAnnual  = totalMonthly * 12;
+  var costPerReq   = totalMonthly / reqPerMonth;
+
+  // Result cards
+  var cards = document.getElementById('resultsCards');
+  cards.innerHTML = '';
+
+  function makeCard(cls, label, val, sub) {
+    var c = document.createElement('div'); c.className = 'res-card rc-' + cls;
+    var l = document.createElement('div'); l.className = 'rc-label'; l.textContent = label;
+    var v = document.createElement('div'); v.className = 'rc-val';
+    var colors = { bedrock: 'var(--bedrock)', blue: 'var(--nova)', green: 'var(--green)', orange: 'var(--orange)' };
+    v.style.color = colors[cls] || 'var(--text)';
+    v.textContent = val;
+    var s = document.createElement('div'); s.className = 'rc-sub'; s.textContent = sub;
+    c.appendChild(l); c.appendChild(v); c.appendChild(s);
+    return c;
+  }
+
+  cards.appendChild(makeCard('bedrock', 'Monthly Total',   fmt(totalMonthly),  model.name));
+  cards.appendChild(makeCard('blue',   'Annual Estimate', fmt(totalAnnual),   'x12 months'));
+  cards.appendChild(makeCard('green',  'Cost / Request',  '$' + costPerReq.toFixed(6), reqPerMonth.toLocaleString() + ' requests/mo'));
+  cards.appendChild(makeCard('orange', 'Total Tokens/mo', Math.round((totalInputTokens + totalOutputTokens) / 1000000).toLocaleString() + 'M', 'input + output'));
+
+  // Breakdown
+  var bt = document.getElementById('breakdownTable');
+  bt.innerHTML = '';
+  var bHead = document.createElement('div'); bHead.className = 'bt-head'; bHead.textContent = 'Cost Breakdown';
+  bt.appendChild(bHead);
+
+  function bRow(key, val, bold) {
+    var row = document.createElement('div'); row.className = 'bt-row';
+    var k = document.createElement('span'); k.className = 'bt-key'; k.textContent = key;
+    var v = document.createElement('span'); v.className = bold ? 'bt-total' : 'bt-val'; v.textContent = val;
+    row.appendChild(k); row.appendChild(v); bt.appendChild(row);
+  }
+
+  bRow('Model', model.name + ' (' + model.provider + ')');
+  bRow('Input price', '$' + inPrice + ' per 1K tokens');
+  bRow('Output price', '$' + outPrice + ' per 1K tokens');
+  bRow('Requests / month', reqPerMonth.toLocaleString());
+  bRow('Avg input tokens / req (incl. context)', Math.round(effectiveInputPerReq).toLocaleString());
+  bRow('Avg output tokens / req', outputTokens.toLocaleString());
+  bRow('Total input tokens / month', Math.round(totalInputTokens / 1000000).toLocaleString() + 'M');
+  bRow('Input cost / month', fmt(inputCost));
+  bRow('Output cost / month', fmt(outputCost));
+  bRow('Monthly total', fmt(totalMonthly), true);
+  bRow('Annual total', fmt(totalAnnual));
+
+  // Model comparison
+  var cmp = document.getElementById('cmpTable');
+  cmp.innerHTML = '';
+  var hRow = document.createElement('div'); hRow.className = 'cmp-row cmp-head';
+  ['Model', 'Input/1K', 'Output/1K', 'Est. Monthly', 'vs Selected'].forEach(function(h) {
+    var c = document.createElement('div'); c.className = 'cmp-cell'; c.textContent = h; hRow.appendChild(c);
+  });
+  cmp.appendChild(hRow);
+
+  MODELS.forEach(function(m) {
+    var mp = m.prices[region] || m.prices.use1;
+    var mInput  = (totalInputTokens  / 1000) * mp[0];
+    var mOutput = (totalOutputTokens / 1000) * mp[1];
+    var mTotal  = mInput + mOutput;
+    var diff    = mTotal - totalMonthly;
+    var diffStr = diff === 0 ? 'selected' : (diff > 0 ? '+' + fmt(diff) : '-' + fmt(Math.abs(diff)));
+
+    var row = document.createElement('div');
+    row.className = 'cmp-row' + (m.id === activeModel ? ' cmp-active' : '');
+
+    [m.name, '$' + mp[0], '$' + mp[1], fmt(mTotal), diffStr].forEach(function(v, i) {
+      var c = document.createElement('div'); c.className = 'cmp-cell';
+      c.textContent = v;
+      if (i === 0) c.style.color = m.color;
+      if (i === 4 && diff < 0) c.style.color = 'var(--green)';
+      if (i === 4 && diff > 0) c.style.color = 'var(--orange)';
+      row.appendChild(c);
+    });
+    cmp.appendChild(row);
+  });
+
+  document.getElementById('resultsWrap').style.display = 'block';
+  document.getElementById('resultsWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function loadSample() {
+  selectModel('claude35sonnet');
+  document.getElementById('inputTokens').value = '1500';
+  document.getElementById('outputTokens').value = '800';
+  document.getElementById('requestsPerDay').value = '5000';
+  document.getElementById('regionSelect').value = 'use1';
+  document.getElementById('contextPct').value = '40';
+  document.getElementById('daysPerMonth').value = '30';
+  setTimeout(calcBedrock, 50);
+}
+
+function resetCalc() {
+  ['inputTokens','outputTokens','requestsPerDay','contextPct','daysPerMonth'].forEach(function(id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('resultsWrap').style.display = 'none';
+}
+
+function toggleFaq(btn) {
+  btn.parentElement.classList.toggle('open');
+}
+
+init();
+</script>
 
 </body>
 </html>
